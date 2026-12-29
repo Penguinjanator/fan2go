@@ -2218,7 +2218,8 @@ and the size of the steps: <a href="../development/fan-controller-stalls/#kick-s
 <p>Curves don't read sensors; they use the values the sensor monitors recorded. A failed reading leaves the value
 unchanged. Only the first failure in a row and the recovery are logged.</p>
 <p>A sensor value is <strong>stale</strong> when its last good reading is older than <code>sensorStaleTimeout</code>, or when it was never read.
-A curve with a stale sensor can't be evaluated, and neither can a <code>function</code> curve that uses such a curve.</p>
+A <code>function</code> sensor is also stale while one of the sensors it combines is. A curve with a stale sensor can't be
+evaluated, and neither can a <code>function</code> curve that uses such a curve.</p>
 <p>While a fan's curve can't be evaluated, fan2go applies its <code>onSensorFailure</code> setting:</p>
 <ul>
 <li><code>restore</code> (default): hand the fan back like on exit, usually to the BIOS. If that would leave the fan at a fixed
@@ -2288,8 +2289,7 @@ second time, so that a single bad reading doesn't decide <code>maxPwm</code>.</p
 <p>Some fans don't use their saturation point, even with this rule. fan2go logs on every start which <code>maxPwm</code>
 it uses and why:</p>
 <ul>
-<li>If the analysis can't find a saturation point it trusts, the fan keeps the full range, and fan2go logs <code>Derived
-  maxPwm 255: the full range, the analysis found no lower one it could rely on</code>. Running <code>fan init</code> again may find
+<li>If the analysis can't find a saturation point it trusts, the fan keeps the full range, and fan2go logs <code>Derived maxPwm 255: the full range, the analysis found no lower one it could rely on</code>. Running <code>fan init</code> again may find
   one; otherwise set <code>maxPwm</code> yourself.</li>
 <li>Fans analyzed by fan2go 0.16 or older keep the rule of those versions: <code>maxPwm</code> is the highest PWM value with 95% of
   the peak RPM. For their saved curves, that is the full range. If the saturation point is clearly lower, fan2go says
